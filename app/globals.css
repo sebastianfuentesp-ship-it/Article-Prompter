@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar suave */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;       /* gris suave por defecto */
+  border-radius: 10px;
+  border: 1px solid #f8fafc; /* pequeño borde para que se vea "flotando" */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A84C;       /* dorado al pasar el cursor */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+/* Focus visible accesible */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #C9A84C;
+  outline-offset: 2px;
+}
+
+/* Transición suave en inputs */
+input,
+select,
+textarea {
+  transition: border-color 0.2s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #003087 !important;
+}
+
+/* Animación de expansión ultra limpia */
+.expandable-container {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.expandable-container.is-expanded {
+  grid-template-rows: 1fr;
+}
+
+.expandable-content {
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 0px;
+  opacity: 0;
+  transform: scale(0.9) translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.expandable-container.is-expanded .expandable-content {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition-delay: 0.1s;
+}
+
+/* Botón con estilo "Pill" mejorado */
+.btn-limpiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 100px;
+  background: #ffffff;
+  border: 1px solid #e53e3e33;
+  color: #e53e3e;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(229, 62, 62, 0.08);
+  transition: all 0.2s ease;
+}
+
+.btn-limpiar:hover {
+  background: #fff5f5;
+  border-color: #e53e3e;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-limpiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 100px;
+  background: #ffffff;
+  border: 1px solid #e53e3e33;
+  color: #e53e3e;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: inherit; /* ← esto es todo */
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(229, 62, 62, 0.08);
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 900px) {
+  .site-footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .site-footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+    padding: 40px 22px 28px !important;
+  }
+
+  .site-footer-grid > :first-child {
+    grid-column: auto;
+  }
+}
